@@ -1279,13 +1279,10 @@
     // CLOUD SYNC CONFIG (SUPABASE)
     // ضع مفتاح anon العام من Supabase في anonKey لتفعيل التفاعل المشترك بين جميع الأجهزة
     // ==========================================
-   const SUPABASE_CONFIG = {
+  const SUPABASE_CONFIG = {
   url: 'https://liazzyzqghpsovhkjmry.supabase.co',
   anonKey: 'sb_publishable_ZY8x2hGtWJo2Cu8JnzWh1A_B2'
 };
-      url: 'https://vfoflzpwytosdrnutkos.supabase.co',
-      anonKey: '' // مثال: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
-    };
 
     const isCloudEnabled = Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
 
