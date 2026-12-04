@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام حجز المواعيد الإلكتروني | الكلية التقنية بالرماح</title>
+  <meta name="description" content="نظام حجز المواعيد الإلكتروني لطلاب الكلية التقنية بالرماح مع المهندسين والأقسام والإدارة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0b5d47;
+      --primary-dark: #074333;
+      --primary-light: #e7f4f0;
+      --accent: #0ea5e9;
+      --accent-light: #e0f2fe;
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .role-switcher label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #e2e8f0;
+    }
+
+    .role-switcher select {
+      background: #fff;
+      color: var(--text-main);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .badge-count {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .badge-count.warning {
+      background: #d97706;
+    }
+
+    main {
+      max-width: 1220px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .role-banner {
+      background: var(--primary-light);
+      border: 1px solid #bce3d8;
+      color: var(--primary-dark);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .sync-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .sync-status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d97706;
+      display: inline-block;
+    }
+
+    .dot.cloud {
+      background: #15803d;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.65;
+      transition: all 0.25s ease;
+    }
+
+    .step-item.active {
+      opacity: 1;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 93, 71, 0.12);
+    }
+
+    .step-item.completed {
+      opacity: 1;
+      background: #f0fdf9;
+      border-color: #86efac;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .step-item.completed .step-num {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .step-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .entity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .entity-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .entity-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .entity-cat {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .entity-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .entity-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .entity-meta {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border: 1px solid #eef2f6;
+    }
+
+    .entity-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .entity-meta span:first-child {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .entity-meta span:last-child {
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    .nearest-slot {
+      color: var(--success) !important;
+      background: var(--success-bg);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .day-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .day-card:hover:not(.disabled) {
+      border-color: var(--primary);
+      background: #f8fdfb;
+    }
+
+    .day-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(11, 93, 71, 0.15);
+    }
+
+    .day-card.disabled {
+      background: #f1f5f9;
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .day-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .day-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 4px 0 8px;
+    }
+
+    .day-slots-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .day-card.disabled .day-slots-badge {
+      background: #e2e8f0;
+      color: #64748b;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .slot-btn {
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .slot-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .slot-btn:disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      border-color: #e2e8f0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .form-control.invalid {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .error-msg {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    .char-counter {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .summary-box div strong {
+      color: var(--primary-dark);
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 28px 16px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .booking-code {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 2px dashed var(--primary);
+      font-size: 1.4rem;
+      font-weight: 800;
+      padding: 8px 24px;
+      border-radius: 12px;
+      margin: 14px 0;
+      letter-spacing: 1px;
+    }
+
+    .confirm-details {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: right;
+      margin: 16px 0 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pending {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .status-confirmed {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-completed {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .status-rejected, .status-cancelled {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .appt-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .appt-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .appt-info h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .appt-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .inline-confirm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff1f2;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #fecdd3;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-card .stat-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .admin-subtabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .actions-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .days-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    .day-check-label input:checked + span {
+      color: var(--primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 820px) {
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">ت</div>
+        <div class="brand-text">
+          <h1>نظام حجز المواعيد الإلكتروني</h1>
+          <p>الكلية التقنية بالرماح — المؤسسة العامة للتدريب التقني والمهني</p>
+        </div>
+      </div>
+
+      <div class="role-switcher">
+        <label for="roleSelect">الدخول بصلاحية:</label>
+        <select id="roleSelect"></select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-inner" id="navTabs"></div>
+  </nav>
+
+  <main>
+    <div id="roleBanner" class="role-banner"></div>
+
+    <div class="sync-bar">
+      <div class="sync-status-dot">
+        <span class="dot" id="cloudDot"></span>
+        <span id="cloudStatusText">وضع التخزين المحلي (LocalStorage) — أضف مفتاح anon من Supabase لتفعيل المزامنة السحابية بين الجميع</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="manualCloudRefresh()">تحديث البيانات الآن</button>
+    </div>
+
+    <!-- VIEW 1: BOOKING JOURNEY (5 STEPS) -->
+    <section id="view-booking">
+      <div class="stepper" id="stepper">
+        <div class="step-item active" data-step="1">
+          <div class="step-num">١</div>
+          <div class="step-title">اختيار الجهة</div>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-num">٢</div>
+          <div class="step-title">اختيار اليوم</div>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-num">٣</div>
+          <div class="step-title">اختيار الوقت</div>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-num">٤</div>
+          <div class="step-title">إدخال البيانات</div>
+        </div>
+        <div class="step-item" data-step="5">
+          <div class="step-num">٥</div>
+          <div class="step-title">تأكيد الحجز</div>
+        </div>
+      </div>
+
+      <div id="step-1" class="panel">
+        <div class="panel-header">
+          <h2>١. اختر الجهة أو المهندس المطلوب مقابلته</h2>
+        </div>
+        <div class="filter-pills" id="categoryPills">
+          <button class="pill-btn active" data-cat="all">الكل</button>
+          <button class="pill-btn" data-cat="engineer">المهندسون</button>
+          <button class="pill-btn" data-cat="department">الأقسام</button>
+          <button class="pill-btn" data-cat="admin">الإدارة</button>
+        </div>
+        <div class="entity-grid" id="entityGrid"></div>
+      </div>
+
+      <div id="step-2" class="panel hidden">
+        <div class="panel-header">
+          <h2>٢. اختر اليوم المناسب (خلال ١٤ يوماً قادمة)</h2>
+          <button class="btn btn-outline btn-sm" onclick="goToStep(1)">تغيير الجهة</button>
+        </div>
+        <div id="step2EntitySummary" class="summary-box"></div>
+        <div class="days-grid" id="daysGrid"></div>
+      </div>
+
+      <div id="step-3" class="panel hidden">
+        <div class="panel-header">
+          <h2>٣. اختر وقت المقابلة المتاح</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="goToStep(2)">تغيير اليوم</button>
+            <button class="btn btn-outline btn-sm" onclick="goToStep(1)">تغيير الجهة</button>
+          </div>
+        </div>
+        <div id="step3Summary" class="summary-box"></div>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+
+      <div id="step-4" class="panel hidden">
+        <div class="panel-header">
+          <h2>٤. أدخل بيانات المتدرب وتفاصيل الموعد</h2>
+          <button class="btn btn-outline btn-sm" onclick="goToStep(3)">تغيير الوقت</button>
+        </div>
+        <div id="step4Summary" class="summary-box"></div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="studentName">الاسم الكامل *</label>
+              <input type="text" id="studentName" class="form-control" placeholder="مثال: عبدالله محمد السبيعي" />
+              <div class="error-msg" id="err-studentName"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="trainingId">الرقم التدريبي *</label>
+              <input type="text" id="trainingId" class="form-control" placeholder="من ٦ إلى ١٢ رقماً" inputmode="numeric" />
+              <div class="error-msg" id="err-trainingId"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="studentPhone">رقم الجوال السعودي *</label>
+              <input type="text" id="studentPhone" class="form-control" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right;" />
+              <div class="error-msg" id="err-studentPhone"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingReason">سبب الموعد *</label>
+              <select id="bookingReason" class="form-control">
+                <option value="استفسار أكاديمي أو تدريبي">استفسار أكاديمي أو تدريبي</option>
+                <option value="الجدول التدريبي والتسجيل">الجدول التدريبي والتسجيل</option>
+                <option value="مشروع التخرج">مشروع التخرج</option>
+                <option value="التدريب التعاوني">التدريب التعاوني</option>
+                <option value="طلب وثيقة أو إفادة">طلب وثيقة أو إفادة</option>
+                <option value="شكوى أو ملاحظة">شكوى أو ملاحظة</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+              <div class="error-msg" id="err-bookingReason"></div>
+            </div>
+
+            <div class="form-group full">
+              <label for="bookingNotes">تفاصيل إضافية (اختياري — بحد أقصى ٣٠٠ حرف)</label>
+              <textarea id="bookingNotes" class="form-control" rows="3" maxlength="300" placeholder="اكتب نبذة مختصرة لتسهيل تجهيز طلبك قبل المقابلة..."></textarea>
+              <div class="char-counter"><span id="notesCount">0</span> / 300 حرف</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" onclick="goToStep(3)">رجوع</button>
+            <button type="submit" class="btn btn-primary">تأكيد وإرسال الحجز</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="step-5" class="panel hidden">
+        <div class="success-box">
+          <div class="success-icon">✓</div>
+          <h2>تم تسجيل طلب الموعد بنجاح</h2>
+          <p style="color:var(--text-muted); margin-top:4px;">يرجى الاحتفاظ برقم الحجز والحضور قبل الموعد بـ ٥ دقائق</p>
+          <div class="booking-code" id="confirmCode">RM-00000</div>
+          <div class="confirm-details" id="confirmDetails"></div>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="switchView('my-appointments')">الانتقال إلى «مواعيدي»</button>
+            <button class="btn btn-outline" onclick="resetBookingFlow()">حجز موعد آخر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MY APPOINTMENTS -->
+    <section id="view-my-appointments" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>مواعيدي</h2>
+          <div class="filter-pills" style="margin-bottom:0;" id="myApptSubtabs">
+            <button class="pill-btn active" data-sub="upcoming">القادمة (<span id="upcomingTabCount">0</span>)</button>
+            <button class="pill-btn" data-sub="history">السجل (<span id="historyTabCount">0</span>)</button>
+          </div>
+        </div>
+        <div id="myAppointmentsContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ADMIN / ENTITY DASHBOARD -->
+    <section id="view-admin" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="adminPanelTitle">لوحة إدارة الحجوزات والمهندسين</h2>
+        </div>
+
+        <div class="admin-subtabs" id="adminSubtabs">
+          <button class="pill-btn active" data-admintab="bookings">إدارة الحجوزات</button>
+          <button class="pill-btn" id="entitiesSubtabBtn" data-admintab="entities">إضافة وتعديل المهندسين والجهات</button>
+        </div>
+
+        <div id="admin-tab-bookings">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">حجوزات بانتظار الرد</div>
+              <div class="stat-val" id="statPending">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">مواعيد اليوم</div>
+              <div class="stat-val" id="statToday">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">إجمالي الحجوزات المعروضة</div>
+              <div class="stat-val" id="statTotal">0</div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:18px;">
+            <div class="form-group" id="adminEntityFilterGroup">
+              <label for="filterAdminEntity">تصفية حسب الجهة أو المهندس</label>
+              <select id="filterAdminEntity" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="filterAdminStatus">تصفية حسب الحالة</label>
+              <select id="filterAdminStatus" class="form-control">
+                <option value="all">جميع الحالات</option>
+                <option value="pending">بانتظار التأكيد</option>
+                <option value="confirmed">مؤكد</option>
+                <option value="completed">تمت المقابلة</option>
+                <option value="rejected">مرفوض</option>
+                <option value="cancelled">ملغي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filterAdminPeriod">تصفية حسب الفترة</label>
+              <select id="filterAdminPeriod" class="form-control">
+                <option value="upcoming">القادمة (اليوم وما بعده)</option>
+                <option value="today">اليوم فقط</option>
+                <option value="all">الكل</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الحجز</th>
+                  <th>اليوم والوقت</th>
+                  <th>بيانات المتدرب</th>
+                  <th>الجهة / المهندس</th>
+                  <th>السبب والتفاصيل</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-tab-entities" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+            <h3 id="entityFormHeading">إضافة مهندس أو جهة جديدة</h3>
+            <button class="btn btn-outline btn-sm hidden" id="cancelEditEntityBtn" onclick="resetEntityForm()">إلغاء التعديل</button>
+          </div>
+
+          <form id="entityForm" style="background:#f8fafc; padding:18px; border-radius:12px; border:1px solid var(--border); margin-bottom:24px;" novalidate>
+            <input type="hidden" id="editEntityId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="entName">اسم المهندس أو الجهة *</label>
+                <input type="text" id="entName" class="form-control" placeholder="مثال: المهندس خالد القحطاني" />
+                <div class="error-msg" id="err-entName"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="entCategory">التصنيف *</label>
+                <select id="entCategory" class="form-control">
+                  <option value="engineer">مهندس</option>
+                  <option value="department">قسم</option>
+                  <option value="admin">إدارة</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="entEmail">البريد الإلكتروني (متاح للكتابة والتعديل)</label>
+                <input type="email" id="entEmail" class="form-control" placeholder="name@tvtc.edu.sa" dir="ltr" style="text-align:left;" />
+                <div class="error-msg" id="err-entEmail"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="entRoom">المكتب أو القاعة (اختياري)</label>
+                <input type="text" id="entRoom" class="form-control" placeholder="مثال: مبنى ٢ - مكتب ١٠٤" />
+              </div>
+
+              <div class="form-group">
+                <label for="entDuration">مدة الموعد (بالدقائق: ١٠ إلى ٦٠) *</label>
+                <input type="number" id="entDuration" class="form-control" min="10" max="60" step="5" value="20" />
+                <div class="error-msg" id="err-entDuration"></div>
+              </div>
+
+              <div class="form-group full">
+                <label for="entDesc">وصف المهندس أو الجهة ومهامها *</label>
+                <input type="text" id="entDesc" class="form-control" placeholder="وصف مختصر يظهر للمتدربين عند الحجز" />
+                <div class="error-msg" id="err-entDesc"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="entStart">بداية الدوام *</label>
+                <input type="time" id="entStart" class="form-control" value="08:00" />
+              </div>
+
+              <div class="form-group">
+                <label for="entEnd">نهاية الدوام *</label>
+                <input type="time" id="entEnd" class="form-control" value="13:00" />
+                <div class="error-msg" id="err-entTime"></div>
+              </div>
+
+              <div class="form-group full">
+                <label>أيام الدوام الأسبوعية *</label>
+                <div class="days-checkboxes" id="entDaysCheckboxes">
+                  <label class="day-check-label"><input type="checkbox" value="0" checked> <span>الأحد</span></label>
+                  <label class="day-check-label"><input type="checkbox" value="1" checked> <span>الاثنين</span></label>
+                  <label class="day-check-label"><input type="checkbox" value="2" checked> <span>الثلاثاء</span></label>
+                  <label class="day-check-label"><input type="checkbox" value="3" checked> <span>الأربعاء</span></label>
+                  <label class="day-check-label"><input type="checkbox" value="4" checked> <span>الخميس</span></label>
+                  <label class="day-check-label"><input type="checkbox" value="5"> <span>الجمعة</span></label>
+                  <label class="day-check-label"><input type="checkbox" value="6"> <span>السبت</span></label>
+                </div>
+                <div class="error-msg" id="err-entDays"></div>
+              </div>
+
+              <div class="form-group full">
+                <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+                  <input type="checkbox" id="entVisible" checked style="width:18px; height:18px;">
+                  <span>يظهر للطلاب في قائمة الحجز (إلغاء التحديد يخفيه مؤقتاً دون حذفه)</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary" id="saveEntityBtn">حفظ المهندس / الجهة</button>
+            </div>
+          </form>
+
+          <h3 style="margin-bottom:12px;">قائمة المهندسين والجهات المسجلة بالكلية</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم والوصف</th>
+                  <th>التصنيف</th>
+                  <th>البريد الإلكتروني</th>
+                  <th>المكتب</th>
+                  <th>أيام وساعات الدوام</th>
+                  <th>مدة الموعد</th>
+                  <th>الحالة للطلاب</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminEntitiesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    الكلية التقنية بالرماح — نظام تنظيم المواعيد واستقبال المتدربين © ٢٠٢٦
+  </footer>
+
+  <script>
+    // ==========================================
+    // CLOUD SYNC CONFIG (SUPABASE)
+    // ضع مفتاح anon العام من Supabase في anonKey لتفعيل التفاعل المشترك بين جميع الأجهزة
+    // ==========================================
+    const SUPABASE_CONFIG = {
+      url: 'https://vfoflzpwytosdrnutkos.supabase.co',
+      anonKey: '' // مثال: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+    };
+
+    const isCloudEnabled = Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+
+    const STORAGE_KEYS = {
+      ENTITIES: 'rumaah_tvtc_entities_v1',
+      BOOKINGS: 'rumaah_tvtc_bookings_v1',
+      STUDENT_PROFILE: 'rumaah_tvtc_student_profile_v1'
+    };
+
+    const DAY_NAMES_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const CATEGORY_LABELS = {
+      engineer: 'مهندس',
+      department: 'قسم تدريبي',
+      admin: 'إدارة الكلية'
+    };
+    const STATUS_LABELS = {
+      pending: { text: 'بانتظار التأكيد', cls: 'status-pending' },
+      confirmed: { text: 'مؤكد', cls: 'status-confirmed' },
+      completed: { text: 'تمت المقابلة', cls: 'status-completed' },
+      rejected: { text: 'مرفوض', cls: 'status-rejected' },
+      cancelled: { text: 'ملغي', cls: 'status-cancelled' }
+    };
+
+    const DEFAULT_ENTITIES = [
+      { id: 'ent-1', name: 'المهندس المنصور اليامي', category: 'engineer', email: '', description: 'مدرب بقسم تقنية الحاسب الآلي — الإرشاد الأكاديمي ومشاريع التخرج', room: 'مبنى الحاسب - مكتب ٢٠٣', days: [0, 1, 2, 3, 4], startTime: '08:00', endTime: '13:00', duration: 20, visible: true },
+      { id: 'ent-2', name: 'المهندس سلطان الحربي', category: 'engineer', email: '', description: 'مدرب شبكات وأنظمة — متابعة التدريب التعاوني والاستفسارات التدريبية', room: 'مبنى الحاسب - مكتب ٢٠٧', days: [0, 1, 2, 3, 4], startTime: '08:30', endTime: '12:30', duration: 20, visible: true },
+      { id: 'ent-3', name: 'المهندس حسين الشيخ', category: 'engineer', email: '', description: 'مدرب برمجيات وتطوير تطبيقات — استشارات المشاريع والجداول التدريبية', room: 'مبنى الحاسب - مكتب ٢١٠', days: [0, 2, 4], startTime: '09:00', endTime: '13:00', duration: 30, visible: true },
+      { id: 'ent-4', name: 'قسم تقنية الحاسب الآلي', category: 'department', email: '', description: 'رئاسة القسم — معادلة المواد، الجداول التدريبية، واعتماد خطط التخرج', room: 'مبنى ١ - الدور الثاني', days: [0, 1, 2, 3, 4], startTime: '08:00', endTime: '13:00', duration: 20, visible: true },
+      { id: 'ent-5', name: 'قسم الإدارة المكتبية', category: 'department', email: '', description: 'رئاسة القسم — شؤون متدربي الإدارة المكتبية والتدريب الميداني', room: 'مبنى ٢ - الدور الأول', days: [0, 1, 2, 3, 4], startTime: '08:00', endTime: '13:00', duration: 20, visible: true },
+      { id: 'ent-6', name: 'عميد الكلية', category: 'admin', email: '', description: 'مكتب سعادة عميد الكلية التقنية بالرماح — المقابلات والمقترحات', room: 'مبنى الإدارة - مكتب ١٠١', days: [0, 2, 4], startTime: '09:30', endTime: '12:30', duration: 30, visible: true },
+      { id: 'ent-7', name: 'وكيل الكلية للشؤون التدريبية', category: 'admin', email: '', description: 'متابعة سير العملية التدريبية، الاختبارات، والتدريب التعاوني', room: 'مبنى الإدارة - مكتب ١٠٥', days: [0, 1, 2, 3, 4], startTime: '08:00', endTime: '13:00', duration: 20, visible: true },
+      { id: 'ent-8', name: 'القبول والتسجيل وشؤون المتدربين', category: 'admin', email: '', description: 'إصدار الإفادات والبطاقات، المكافآت، والحذف والإضافة', room: 'مبنى خدمات المتدربين - صالة ١', days: [0, 1, 2, 3, 4], startTime: '08:00', endTime: '13:00', duration: 15, visible: true }
+    ];
+
+    function getTodayDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function nextWorkingDateStr() {
+      for (let i = 0; i < 7; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() + i);
+        if (d.getDay() !== 5 && d.getDay() !== 6) return getTodayDateStr(i);
+      }
+      return getTodayDateStr(0);
+    }
+
+    const DEFAULT_BOOKINGS = [
+      { id: 'RM-48219', entityId: 'ent-1', date: nextWorkingDateStr(), time: '10:00', studentName: 'سعد فهد العتيبي', trainingId: '443109821', phone: '0551234567', reason: 'مشروع التخرج', notes: 'مراجعة الفصل الثاني من توثيق المشروع', status: 'pending', createdAt: new Date().toISOString() },
+      { id: 'RM-73910', entityId: 'ent-8', date: nextWorkingDateStr(), time: '09:30', studentName: 'تركي ناصر السبيعي', trainingId: '444201933', phone: '0509876543', reason: 'طلب وثيقة أو إفادة', notes: 'إفادة انتظام موجهة لجهة التمويل', status: 'confirmed', createdAt: new Date().toISOString() }
+    ];
+
+    let entities = (JSON.parse(localStorage.getItem(STORAGE_KEYS.ENTITIES)) || DEFAULT_ENTITIES).map(e => ({
+      email: '',
+      ...e
+    }));
+    let bookings = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS)) || DEFAULT_BOOKINGS;
+
+    let state = {
+      currentRole: 'student',
+      currentView: 'booking',
+      bookingStep: 1,
+      selectedCategory: 'all',
+      selectedEntityId: null,
+      selectedDate: null,
+      selectedTime: null,
+      myApptSubtab: 'upcoming',
+      pendingCancelId: null,
+      adminSubtab: 'bookings',
+      pendingAdminConfirm: null
+    };
+
+    function updateSyncBanner() {
+      const dot = document.getElementById('cloudDot');
+      const txt = document.getElementById('cloudStatusText');
+      if (isCloudEnabled) {
+        dot.classList.add('cloud');
+        txt.textContent = 'متصل بقاعدة البيانات السحابية (Supabase) — الحجوزات وتحديثات المهندسين مشتركة بين جميع المستخدمين';
+      } else {
+        dot.classList.remove('cloud');
+        txt.textContent = 'وضع التخزين المحلي (LocalStorage) — أضف مفتاح anon من Supabase في الكود لتفعيل المزامنة السحابية بين الجميع';
+      }
+    }
+
+    async function sbRequest(table, method = 'GET', body = null, query = '') {
+      const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${table}${query}`;
+      const res = await fetch(endpoint, {
+        method,
+        headers: {
+          'apikey': SUPABASE_CONFIG.anonKey,
+          'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation,resolution=merge-duplicates'
+        },
+        body: body ? JSON.stringify(body) : null
+      });
+      if (!res.ok) throw new Error(`Supabase error: ${res.status}`);
+      return method === 'GET' ? await res.json() : true;
+    }
+
+    async function syncFromCloud() {
+      if (!isCloudEnabled) return;
+      try {
+        const [remoteEntities, remoteBookings] = await Promise.all([
+          sbRequest('entities', 'GET', null, '?select=*'),
+          sbRequest('bookings', 'GET', null, '?select=*&order=created_at.desc')
+        ]);
+        if (Array.isArray(remoteEntities) && remoteEntities.length > 0) {
+          entities = remoteEntities.map(r => ({
+            id: r.id,
+            name: r.name,
+            category: r.category,
+            email: r.email || '',
+            description: r.description,
+            room: r.room || '',
+            days: r.days || [0,1,2,3,4],
+            startTime: r.start_time || r.startTime || '08:00',
+            endTime: r.end_time || r.endTime || '13:00',
+            duration: Number(r.duration || 20),
+            visible: Boolean(r.visible)
+          }));
+          localStorage.setItem(STORAGE_KEYS.ENTITIES, JSON.stringify(entities));
+        }
+        if (Array.isArray(remoteBookings)) {
+          bookings = remoteBookings.map(r => ({
+            id: r.id,
+            entityId: r.entity_id || r.entityId,
+            date: r.date,
+            time: r.time,
+            studentName: r.student_name || r.studentName,
+            trainingId: r.training_id || r.trainingId,
+            phone: r.phone,
+            reason: r.reason,
+            notes: r.notes || '',
+            status: r.status,
+            createdAt: r.created_at || r.createdAt || new Date().toISOString()
+          }));
+          localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+        }
+        populateRoleSelect();
+        renderNavigation();
+        if (state.currentView === 'booking') goToStep(state.bookingStep);
+        if (state.currentView === 'my-appointments') renderMyAppointments();
+        if (state.currentView === 'admin') { setupAdminPermissions(); renderAdminDashboard(); }
+      } catch (err) {
+        console.warn('Cloud sync fallback to LocalStorage:', err);
+      }
+    }
+
+    async function saveEntityToCloud(ent) {
+      if (!isCloudEnabled) return;
+      await sbRequest('entities', 'POST', [{
+        id: ent.id,
+        name: ent.name,
+        category: ent.category,
+        email: ent.email || '',
+        description: ent.description,
+        room: ent.room,
+        days: ent.days,
+        start_time: ent.startTime,
+        end_time: ent.endTime,
+        duration: ent.duration,
+        visible: ent.visible
+      }]);
+    }
+
+    async function saveBookingToCloud(bk) {
+      if (!isCloudEnabled) return;
+      await sbRequest('bookings', 'POST', [{
+        id: bk.id,
+        entity_id: bk.entityId,
+        date: bk.date,
+        time: bk.time,
+        student_name: bk.studentName,
+        training_id: bk.trainingId,
+        phone: bk.phone,
+        reason: bk.reason,
+        notes: bk.notes,
+        status: bk.status,
+        created_at: bk.createdAt
+      }]);
+    }
+
+    async function updateBookingStatusInCloud(id, status) {
+      if (!isCloudEnabled) return;
+      await sbRequest('bookings', 'PATCH', { status }, `?id=eq.${encodeURIComponent(id)}`);
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.ENTITIES, JSON.stringify(entities));
+      localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+    }
+
+    async function manualCloudRefresh() {
+      if (isCloudEnabled) {
+        await syncFromCloud();
+      } else {
+        populateRoleSelect();
+        renderNavigation();
+        if (state.currentView === 'booking') goToStep(state.bookingStep);
+        if (state.currentView === 'my-appointments') renderMyAppointments();
+        if (state.currentView === 'admin') { setupAdminPermissions(); renderAdminDashboard(); }
+      }
+    }
+
+    function normalizeDigits(str) {
+      if (!str) return '';
+      const arabicNums = '٠١٢٣٤٥٦٧٨٩';
+      const easternNums = '۰۱۲۳۴۵۶۷۸۹';
+      return str.toString().replace(/[٠-٩]/g, d => arabicNums.indexOf(d))
+                           .replace(/[۰-۹]/g, d => easternNums.indexOf(d));
+    }
+
+    function normalizeSaudiPhone(raw) {
+      let cleaned = normalizeDigits(raw).replace(/[\s\-()]/g, '');
+      if (cleaned.startsWith('00966')) cleaned = '0' + cleaned.slice(5);
+      else if (cleaned.startsWith('+966')) cleaned = '0' + cleaned.slice(4);
+      else if (cleaned.startsWith('966') && cleaned.length === 12) cleaned = '0' + cleaned.slice(3);
+      else if (cleaned.startsWith('5') && cleaned.length === 9) cleaned = '0' + cleaned;
+      return cleaned;
+    }
+
+    function timeToMinutes(t) {
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToTime(mins) {
+      const h = String(Math.floor(mins / 60)).padStart(2, '0');
+      const m = String(mins % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function formatTime12Ar(t24) {
+      const [h, m] = t24.split(':').map(Number);
+      const period = h >= 12 ? 'م' : 'ص';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+    }
+
+    function formatDateAr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return `${DAY_NAMES_AR[dt.getDay()]} ${d}/${m}/${y}`;
+    }
+
+    function formatDaysList(daysArr) {
+      const sorted = [...daysArr].sort((a, b) => a - b);
+      if (sorted.join(',') === '0,1,2,3,4') return 'الأحد إلى الخميس';
+      return sorted.map(d => DAY_NAMES_AR[d]).join('، ');
+    }
+
+    function generateSlotsForEntityOnDate(entity, dateStr) {
+      const startMins = timeToMinutes(entity.startTime);
+      const endMins = timeToMinutes(entity.endTime);
+      const duration = Number(entity.duration);
+      const now = new Date();
+      const todayStr = getTodayDateStr(0);
+      const currentNowMins = now.getHours() * 60 + now.getMinutes();
+
+      const occupiedTimes = new Set(
+        bookings
+          .filter(b => b.entityId === entity.id && b.date === dateStr && ['pending', 'confirmed', 'completed'].includes(b.status))
+          .map(b => b.time)
+      );
+
+      const slots = [];
+      for (let t = startMins; t + duration <= endMins; t += duration) {
+        const timeStr = minutesToTime(t);
+        const isPast = (dateStr === todayStr && t <= currentNowMins) || (dateStr < todayStr);
+        const isBooked = occupiedTimes.has(timeStr);
+        slots.push({ time: timeStr, available: !isPast && !isBooked });
+      }
+      return slots;
+    }
+
+    function getNext14DaysForEntity(entity) {
+      const result = [];
+      for (let i = 0; i < 14; i++) {
+        const dateStr = getTodayDateStr(i);
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const dayOfWeek = dt.getDay();
+        if (entity.days.includes(dayOfWeek)) {
+          const slots = generateSlotsForEntityOnDate(entity, dateStr);
+          result.push({
+            dateStr,
+            dayName: DAY_NAMES_AR[dayOfWeek],
+            shortDate: `${d}/${m}/${y}`,
+            availableCount: slots.filter(s => s.available).length,
+            slots
+          });
+        }
+      }
+      return result;
+    }
+
+    function getNearestAvailableSlot(entity) {
+      const upcomingDays = getNext14DaysForEntity(entity);
+      for (const day of upcomingDays) {
+        const firstFree = day.slots.find(s => s.available);
+        if (firstFree) return `${day.dayName} (${formatTime12Ar(firstFree.time)})`;
+      }
+      return 'لا توجد أوقات متاحة قريباً';
+    }
+
+    function generateBookingCode() {
+      let code;
+      do {
+        code = `RM-${Math.floor(10000 + Math.random() * 90000)}`;
+      } while (bookings.some(b => b.id === code));
+      return code;
+    }
+
+    function populateRoleSelect() {
+      const select = document.getElementById('roleSelect');
+      let html = `
+        <option value="student">طالب (متدرب بالكلية)</option>
+        <option value="sysadmin">الدكتور / مدير النظام (إضافة وتعديل المهندسين)</option>
+        <optgroup label="مسؤولو الجهات والمهندسون">
+      `;
+      entities.forEach(ent => {
+        html += `<option value="entity:${ent.id}">مسؤول: ${ent.name}</option>`;
+      });
+      html += `</optgroup>`;
+      select.innerHTML = html;
+      select.value = state.currentRole;
+    }
+
+    function getScopedBookingsForAdmin() {
+      if (state.currentRole === 'sysadmin') return bookings;
+      if (state.currentRole.startsWith('entity:')) {
+        const entId = state.currentRole.split(':')[1];
+        return bookings.filter(b => b.entityId === entId);
+      }
+      return [];
+    }
+
+    function getStudentBookings() {
+      const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENT_PROFILE) || 'null');
+      const localIds = JSON.parse(localStorage.getItem('rumaah_my_booking_ids') || '[]');
+      return bookings.filter(b =>
+        localIds.includes(b.id) || (savedProfile && b.trainingId === savedProfile.trainingId)
+      );
+    }
+
+    function renderNavigation() {
+      const nav = document.getElementById('navTabs');
+      const roleBanner = document.getElementById('roleBanner');
+      const isStudent = state.currentRole === 'student';
+      const isSysAdmin = state.currentRole === 'sysadmin';
+      const isEntityManager = state.currentRole.startsWith('entity:');
+
+      const myAppts = getStudentBookings();
+      const todayStr = getTodayDateStr(0);
+      const upcomingCount = myAppts.filter(b => ['pending', 'confirmed'].includes(b.status) && b.date >= todayStr).length;
+      const pendingAdminCount = getScopedBookingsForAdmin().filter(b => b.status === 'pending').length;
+
+      let tabsHtml = '';
+      if (isStudent) {
+        tabsHtml = `
+          <button class="nav-tab ${state.currentView === 'booking' ? 'active' : ''}" onclick="switchView('booking')">حجز موعد جديد</button>
+          <button class="nav-tab ${state.currentView === 'my-appointments' ? 'active' : ''}" onclick="switchView('my-appointments')">مواعيدي <span class="badge-count">${upcomingCount}</span></button>
+        `;
+        roleBanner.innerHTML = `<span>وضع المتدرب: يمكنك تصفح المهندسين والجهات المتاحة وحجز موعد ومتابعة حجوزاتك الخاصة فقط.</span>`;
+      } else if (isEntityManager) {
+        const entId = state.currentRole.split(':')[1];
+        const ent = entities.find(e => e.id === entId);
+        tabsHtml = `<button class="nav-tab active" onclick="switchView('admin')">لوحة إدارة حجوزات الجهة <span class="badge-count warning">${pendingAdminCount}</span></button>`;
+        roleBanner.innerHTML = `<span>صلاحية مسؤول جهة: <strong>${ent ? ent.name : ''}</strong> — تظهر لك حجوزات هذه الجهة فقط مع إمكانية القبول أو الرفض أو إتمام المقابلة.</span>`;
+      } else if (isSysAdmin) {
+        tabsHtml = `
+          <button class="nav-tab ${state.currentView === 'admin' ? 'active' : ''}" onclick="switchView('admin')">لوحة الدكتور والإدارة <span class="badge-count warning">${pendingAdminCount}</span></button>
+          <button class="nav-tab ${state.currentView === 'booking' ? 'active' : ''}" onclick="switchView('booking')">معاينة واجهة حجز الطلاب</button>
+        `;
+        roleBanner.innerHTML = `<span>صلاحية الدكتور / مدير النظام: يمكنك إضافة مهندسين جدد وتعديل بياناتهم وبريدهم الإلكتروني وأوقات دوامهم وإدارة الحجوزات.</span>`;
+      }
+      nav.innerHTML = tabsHtml;
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.getElementById('view-booking').classList.toggle('hidden', viewName !== 'booking');
+      document.getElementById('view-my-appointments').classList.toggle('hidden', viewName !== 'my-appointments');
+      document.getElementById('view-admin').classList.toggle('hidden', viewName !== 'admin');
+      renderNavigation();
+
+      if (viewName === 'booking') renderStep1Entities();
+      else if (viewName === 'my-appointments') renderMyAppointments();
+      else if (viewName === 'admin') { setupAdminPermissions(); renderAdminDashboard(); }
+    }
+
+    function goToStep(stepNumber) {
+      state.bookingStep = stepNumber;
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`step-${i}`).classList.toggle('hidden', i !== stepNumber);
+        const stepEl = document.querySelector(`.step-item[data-step="${i}"]`);
+        stepEl.classList.remove('active', 'completed');
+        if (i === stepNumber) stepEl.classList.add('active');
+        else if (i < stepNumber) stepEl.classList.add('completed');
+      }
+      if (stepNumber === 1) renderStep1Entities();
+      if (stepNumber === 2) renderStep2Days();
+      if (stepNumber === 3) renderStep3Slots();
+      if (stepNumber === 4) renderStep4Form();
+    }
+
+    function renderStep1Entities() {
+      const grid = document.getElementById('entityGrid');
+      const visibleEntities = entities.filter(e => e.visible);
+      const filtered = state.selectedCategory === 'all' ? visibleEntities : visibleEntities.filter(e => e.category === state.selectedCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>لا توجد جهات أو مهندسون متاحون في هذا التصنيف حالياً</h3></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ent => `
+        <div class="entity-card" onclick="selectEntity('${ent.id}')">
+          <div>
+            <span class="entity-cat">${CATEGORY_LABELS[ent.category]}</span>
+            <h3>${ent.name}</h3>
+            <p class="entity-desc">${ent.description}</p>
+          </div>
+          <div>
+            <div class="entity-meta">
+              <div><span>أيام الدوام:</span><span>${formatDaysList(ent.days)}</span></div>
+              <div><span>ساعات العمل:</span><span>${formatTime12Ar(ent.startTime)} - ${formatTime12Ar(ent.endTime)}</span></div>
+              ${ent.email ? `<div><span>البريد الإلكتروني:</span><span dir="ltr">${ent.email}</span></div>` : ''}
+              ${ent.room ? `<div><span>الموقع:</span><span>${ent.room}</span></div>` : ''}
+              <div><span>أقرب موعد متاح:</span><span class="nearest-slot">${getNearestAvailableSlot(ent)}</span></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%; margin-top:12px;">اختيار وحجز موعد</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectEntity(entityId) {
+      state.selectedEntityId = entityId;
+      state.selectedDate = null;
+      state.selectedTime = null;
+      goToStep(2);
+    }
+
+    function renderStep2Days() {
+      const entity = entities.find(e => e.id === state.selectedEntityId);
+      if (!entity) return goToStep(1);
+
+      document.getElementById('step2EntitySummary').innerHTML = `
+        <div>الجهة / المهندس: <strong>${entity.name}</strong></div>
+        <div>مدة الموعد: <strong>${entity.duration} دقيقة</strong></div>
+        ${entity.email ? `<div>البريد الإلكتروني: <strong dir="ltr">${entity.email}</strong></div>` : ''}
+        ${entity.room ? `<div>الموقع: <strong>${entity.room}</strong></div>` : ''}
+      `;
+
+      const days = getNext14DaysForEntity(entity);
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = days.map(d => {
+        const isDisabled = d.availableCount === 0;
+        const isSelected = state.selectedDate === d.dateStr;
+        return `
+          <div class="day-card ${isDisabled ? 'disabled' : ''} ${isSelected ? 'selected' : ''}" onclick="${isDisabled ? '' : `selectDay('${d.dateStr}')`}">
+            <div class="day-name">${d.dayName}</div>
+            <div class="day-date">${d.shortDate}</div>
+            <div class="day-slots-badge">${isDisabled ? 'مكتمل' : `${d.availableCount} مواعيد متاحة`}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectDay(dateStr) {
+      state.selectedDate = dateStr;
+      state.selectedTime = null;
+      goToStep(3);
+    }
+
+    function renderStep3Slots() {
+      const entity = entities.find(e => e.id === state.selectedEntityId);
+      if (!entity || !state.selectedDate) return goToStep(2);
+
+      document.getElementById('step3Summary').innerHTML = `
+        <div>الجهة / المهندس: <strong>${entity.name}</strong></div>
+        <div>اليوم: <strong>${formatDateAr(state.selectedDate)}</strong></div>
+        <div>مدة الجلسة: <strong>${entity.duration} دقيقة</strong></div>
+      `;
+
+      const slots = generateSlotsForEntityOnDate(entity, state.selectedDate);
+      document.getElementById('slotsGrid').innerHTML = slots.map(s => `
+        <button type="button" class="slot-btn ${state.selectedTime === s.time ? 'selected' : ''}" ${!s.available ? 'disabled' : ''} onclick="selectSlot('${s.time}')">
+          ${formatTime12Ar(s.time)}
+        </button>
+      `).join('');
+    }
+
+    function selectSlot(timeStr) {
+      state.selectedTime = timeStr;
+      goToStep(4);
+    }
+
+    function renderStep4Form() {
+      const entity = entities.find(e => e.id === state.selectedEntityId);
+      if (!entity || !state.selectedDate || !state.selectedTime) return goToStep(3);
+
+      document.getElementById('step4Summary').innerHTML = `
+        <div>الجهة / المهندس: <strong>${entity.name}</strong></div>
+        <div>اليوم: <strong>${formatDateAr(state.selectedDate)}</strong></div>
+        <div>الوقت: <strong>${formatTime12Ar(state.selectedTime)}</strong></div>
+      `;
+
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENT_PROFILE) || 'null');
+      if (saved) {
+        if (!document.getElementById('studentName').value) document.getElementById('studentName').value = saved.studentName || '';
+        if (!document.getElementById('trainingId').value) document.getElementById('trainingId').value = saved.trainingId || '';
+        if (!document.getElementById('studentPhone').value) document.getElementById('studentPhone').value = saved.phone || '';
+      }
+      ['studentName', 'trainingId', 'studentPhone'].forEach(id => {
+        document.getElementById(id).classList.remove('invalid');
+        document.getElementById(`err-${id}`).textContent = '';
+      });
+    }
+
+    document.getElementById('bookingNotes').addEventListener('input', function () {
+      document.getElementById('notesCount').textContent = this.value.length;
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      ['studentName', 'trainingId', 'studentPhone'].forEach(id => {
+        document.getElementById(id).classList.remove('invalid');
+        document.getElementById(`err-${id}`).textContent = '';
+      });
+
+      const nameVal = document.getElementById('studentName').value.trim();
+      const cleanId = normalizeDigits(document.getElementById('trainingId').value.trim());
+      const cleanPhone = normalizeSaudiPhone(document.getElementById('studentPhone').value.trim());
+      const reasonVal = document.getElementById('bookingReason').value;
+      const notesVal = document.getElementById('bookingNotes').value.trim();
+
+      let isValid = true;
+      if (nameVal.length < 3) {
+        document.getElementById('studentName').classList.add('invalid');
+        document.getElementById('err-studentName').textContent = 'يجب ألا يقل الاسم الكامل عن ٣ أحرف.';
+        isValid = false;
+      }
+      if (!/^\d{6,12}$/.test(cleanId)) {
+        document.getElementById('trainingId').classList.add('invalid');
+        document.getElementById('err-trainingId').textContent = 'الرقم التدريبي يجب أن يتكون من أرقام فقط (من ٦ إلى ١٢ رقماً).';
+        isValid = false;
+      }
+      if (!/^05\d{8}$/.test(cleanPhone)) {
+        document.getElementById('studentPhone').classList.add('invalid');
+        document.getElementById('err-studentPhone').textContent = 'يرجى إدخال رقم جوال سعودي صحيح يبدأ بـ 05 ويتكون من ١٠ أرقام.';
+        isValid = false;
+      }
+      if (!isValid) return;
+
+      document.getElementById('trainingId').value = cleanId;
+      document.getElementById('studentPhone').value = cleanPhone;
+
+      if (isCloudEnabled) await syncFromCloud();
+
+      const entity = entities.find(ent => ent.id === state.selectedEntityId);
+      const chosenSlot = generateSlotsForEntityOnDate(entity, state.selectedDate).find(s => s.time === state.selectedTime);
+      if (!chosenSlot || !chosenSlot.available) {
+        alert('عذراً، هذا الوقت لم يعد متاحاً. يرجى اختيار وقت آخر.');
+        return goToStep(3);
+      }
+
+      const newBooking = {
+        id: generateBookingCode(),
+        entityId: entity.id,
+        date: state.selectedDate,
+        time: state.selectedTime,
+        studentName: nameVal,
+        trainingId: cleanId,
+        phone: cleanPhone,
+        reason: reasonVal,
+        notes: notesVal,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+
+      bookings.unshift(newBooking);
+      saveState();
+      await saveBookingToCloud(newBooking);
+
+      localStorage.setItem(STORAGE_KEYS.STUDENT_PROFILE, JSON.stringify({ studentName: nameVal, trainingId: cleanId, phone: cleanPhone }));
+      const localIds = JSON.parse(localStorage.getItem('rumaah_my_booking_ids') || '[]');
+      localIds.push(newBooking.id);
+      localStorage.setItem('rumaah_my_booking_ids', JSON.stringify(localIds));
+
+      document.getElementById('confirmCode').textContent = newBooking.id;
+      document.getElementById('confirmDetails').innerHTML = `
+        <div><strong>الجهة / المهندس:</strong> ${entity.name} ${entity.room ? `(${entity.room})` : ''}</div>
+        ${entity.email ? `<div><strong>البريد الإلكتروني:</strong> <span dir="ltr">${entity.email}</span></div>` : ''}
+        <div><strong>اليوم والتاريخ:</strong> ${formatDateAr(newBooking.date)}</div>
+        <div><strong>وقت الموعد:</strong> ${formatTime12Ar(newBooking.time)}</div>
+        <div><strong>المتدرب:</strong> ${newBooking.studentName} (${newBooking.trainingId})</div>
+        <div><strong>سبب الموعد:</strong> ${newBooking.reason}</div>
+      `;
+
+      renderNavigation();
+      goToStep(5);
+    });
+
+    function resetBookingFlow() {
+      state.selectedEntityId = null;
+      state.selectedDate = null;
+      state.selectedTime = null;
+      document.getElementById('bookingNotes').value = '';
+      document.getElementById('notesCount').textContent = '0';
+      goToStep(1);
+    }
+
+    function renderMyAppointments() {
+      const allMy = getStudentBookings();
+      const todayStr = getTodayDateStr(0);
+
+      const upcoming = allMy.filter(b => ['pending', 'confirmed'].includes(b.status) && b.date >= todayStr)
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      const history = allMy.filter(b => !(['pending', 'confirmed'].includes(b.status) && b.date >= todayStr))
+        .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+      document.getElementById('upcomingTabCount').textContent = upcoming.length;
+      document.getElementById('historyTabCount').textContent = history.length;
+
+      const listToShow = state.myApptSubtab === 'upcoming' ? upcoming : history;
+      const container = document.getElementById('myAppointmentsContainer');
+
+      if (allMy.length === 0) {
+        container.innerHTML = `<div class="empty-state"><h3>لا توجد لديك أي مواعيد مسجلة حتى الآن</h3><button class="btn btn-primary" style="margin-top:12px;" onclick="switchView('booking')">احجز أول موعد</button></div>`;
+        return;
+      }
+      if (listToShow.length === 0) {
+        container.innerHTML = `<div class="empty-state"><h3>${state.myApptSubtab === 'upcoming' ? 'لا توجد مواعيد قادمة حالياً' : 'سجل المواعيد السابقة فارغ'}</h3></div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="appt-list">` + listToShow.map(b => {
+        const ent = entities.find(e => e.id === b.entityId);
+        const st = STATUS_LABELS[b.status];
+        const canCancel = state.myApptSubtab === 'upcoming' && ['pending', 'confirmed'].includes(b.status);
+        const isConfirmingCancel = state.pendingCancelId === b.id;
+
+        return `
+          <div class="appt-card">
+            <div class="appt-info">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                <h4>${ent ? ent.name : 'جهة محذوفة'}</h4>
+                <span class="status-badge ${st.cls}">${st.text}</span>
+                <span style="font-size:0.8rem; font-weight:800; color:var(--primary-dark); background:var(--primary-light); padding:2px 8px; border-radius:6px;">${b.id}</span>
+              </div>
+              <div class="appt-meta">
+                <span>📅 ${formatDateAr(b.date)}</span>
+                <span>⏰ ${formatTime12Ar(b.time)}</span>
+                <span>📌 ${b.reason}</span>
+              </div>
+            </div>
+            <div>
+              ${canCancel ? (isConfirmingCancel ? `
+                <div class="inline-confirm">
+                  <span>تأكيد الإلغاء؟</span>
+                  <button class="btn btn-danger btn-sm" onclick="confirmStudentCancel('${b.id}')">نعم، ألغِ</button>
+                  <button class="btn btn-outline btn-sm" onclick="setPendingCancel(null)">تراجع</button>
+                </div>
+              ` : `<button class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#fecdd3;" onclick="setPendingCancel('${b.id}')">إلغاء الموعد</button>`) : ''}
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function setPendingCancel(id) {
+      state.pendingCancelId = id;
+      renderMyAppointments();
+    }
+
+    async function confirmStudentCancel(id) {
+      const idx = bookings.findIndex(b => b.id === id);
+      if (idx !== -1) {
+        bookings[idx].status = 'cancelled';
+        saveState();
+        await updateBookingStatusInCloud(id, 'cancelled');
+      }
+      state.pendingCancelId = null;
+      renderNavigation();
+      renderMyAppointments();
+    }
+
+    function setupAdminPermissions() {
+      const isSysAdmin = state.currentRole === 'sysadmin';
+      document.getElementById('entitiesSubtabBtn').classList.toggle('hidden', !isSysAdmin);
+      document.getElementById('adminEntityFilterGroup').classList.toggle('hidden', !isSysAdmin);
+      if (!isSysAdmin) state.adminSubtab = 'bookings';
+
+      document.querySelectorAll('#adminSubtabs .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.admintab === state.adminSubtab);
+      });
+      document.getElementById('admin-tab-bookings').classList.toggle('hidden', state.adminSubtab !== 'bookings');
+      document.getElementById('admin-tab-entities').classList.toggle('hidden', state.adminSubtab !== 'entities');
+
+      if (isSysAdmin) {
+        const filterSelect = document.getElementById('filterAdminEntity');
+        const prevVal = filterSelect.value || 'all';
+        filterSelect.innerHTML = `<option value="all">جميع الجهات والمهندسين (${entities.length})</option>` +
+          entities.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+        filterSelect.value = prevVal;
+      }
+    }
+
+    function renderAdminDashboard() {
+      if (state.adminSubtab === 'bookings') renderAdminBookings();
+      else renderAdminEntities();
+    }
+
+    function renderAdminBookings() {
+      const scoped = getScopedBookingsForAdmin();
+      const todayStr = getTodayDateStr(0);
+
+      document.getElementById('statPending').textContent = scoped.filter(b => b.status === 'pending').length;
+      document.getElementById('statToday').textContent = scoped.filter(b => b.date === todayStr && ['pending', 'confirmed', 'completed'].includes(b.status)).length;
+
+      const entityFilter = state.currentRole === 'sysadmin' ? document.getElementById('filterAdminEntity').value : state.currentRole.split(':')[1];
+      const statusFilter = document.getElementById('filterAdminStatus').value;
+      const periodFilter = document.getElementById('filterAdminPeriod').value;
+
+      const filtered = scoped.filter(b => {
+        if (entityFilter && entityFilter !== 'all' && b.entityId !== entityFilter) return false;
+        if (statusFilter !== 'all' && b.status !== statusFilter) return false;
+        if (periodFilter === 'today' && b.date !== todayStr) return false;
+        if (periodFilter === 'upcoming' && b.date < todayStr) return false;
+        return true;
+      }).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+      document.getElementById('statTotal').textContent = filtered.length;
+      const tbody = document.getElementById('adminBookingsBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">لا توجد حجوزات مطابقة لخيارات التصفية الحالية</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        const ent = entities.find(e => e.id === b.entityId);
+        const st = STATUS_LABELS[b.status];
+        const confirmState = state.pendingAdminConfirm;
+        const isConfirmingThis = confirmState && confirmState.id === b.id;
+
+        let actionsHtml = '';
+        if (isConfirmingThis) {
+          const label = confirmState.action === 'rejected' ? 'تأكيد الرفض؟' : 'تأكيد الإلغاء؟';
+          actionsHtml = `
+            <div class="inline-confirm">
+              <span>${label}</span>
+              <button class="btn btn-danger btn-sm" onclick="executeAdminAction('${b.id}', '${confirmState.action}')">نعم</button>
+              <button class="btn btn-outline btn-sm" onclick="setAdminConfirm(null)">تراجع</button>
+            </div>
+          `;
+        } else {
+          if (b.status === 'pending') {
+            actionsHtml += `<button class="btn btn-success btn-sm" onclick="executeAdminAction('${b.id}', 'confirmed')">قبول</button>`;
+            actionsHtml += `<button class="btn btn-danger btn-sm" onclick="setAdminConfirm('${b.id}', 'rejected')">رفض</button>`;
+          } else if (b.status === 'confirmed') {
+            actionsHtml += `<button class="btn btn-primary btn-sm" onclick="executeAdminAction('${b.id}', 'completed')">تمت المقابلة</button>`;
+            actionsHtml += `<button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="setAdminConfirm('${b.id}', 'cancelled')">إلغاء</button>`;
+          } else {
+            actionsHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">—</span>`;
+          }
+        }
+
+        return `
+          <tr>
+            <td><strong>${b.id}</strong></td>
+            <td><div style="font-weight:700;">${formatDateAr(b.date)}</div><div style="color:var(--primary); font-weight:700;">${formatTime12Ar(b.time)}</div></td>
+            <td><div style="font-weight:700;">${b.studentName}</div><div style="font-size:0.8rem; color:var(--text-muted);">الرقم: ${b.trainingId} | جوال: <span dir="ltr">${b.phone}</span></div></td>
+            <td>${ent ? ent.name : '—'}</td>
+            <td style="max-width:220px;"><div style="font-weight:700;">${b.reason}</div>${b.notes ? `<div style="font-size:0.78rem; color:var(--text-muted);">${b.notes}</div>` : ''}</td>
+            <td><span class="status-badge ${st.cls}">${st.text}</span></td>
+            <td><div class="actions-cell">${actionsHtml}</div></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setAdminConfirm(id, action) {
+      state.pendingAdminConfirm = id ? { id, action } : null;
+      renderAdminBookings();
+    }
+
+    async function executeAdminAction(id, newStatus) {
+      const idx = bookings.findIndex(b => b.id === id);
+      if (idx !== -1) {
+        bookings[idx].status = newStatus;
+        saveState();
+        await updateBookingStatusInCloud(id, newStatus);
+      }
+      state.pendingAdminConfirm = null;
+      renderNavigation();
+      renderAdminBookings();
+    }
+
+    function renderAdminEntities() {
+      document.getElementById('adminEntitiesBody').innerHTML = entities.map(ent => `
+        <tr>
+          <td><div style="font-weight:800;">${ent.name}</div><div style="font-size:0.78rem; color:var(--text-muted);">${ent.description}</div></td>
+          <td>${CATEGORY_LABELS[ent.category]}</td>
+          <td>${ent.email ? `<span dir="ltr" style="font-weight:600;">${ent.email}</span>` : '<span style="color:var(--text-muted);">غير مضاف</span>'}</td>
+          <td>${ent.room || '—'}</td>
+          <td><div>${formatDaysList(ent.days)}</div><div style="font-size:0.8rem; color:var(--primary); font-weight:700;">${formatTime12Ar(ent.startTime)} - ${formatTime12Ar(ent.endTime)}</div></td>
+          <td>${ent.duration} دقيقة</td>
+          <td><span class="status-badge ${ent.visible ? 'status-confirmed' : 'status-rejected'}">${ent.visible ? 'ظاهر للطلاب' : 'مخفي'}</span></td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn btn-outline btn-sm" onclick="editEntity('${ent.id}')">تعديل</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleEntityVisibility('${ent.id}')">${ent.visible ? 'إخفاء' : 'إظهار'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editEntity(id) {
+      const ent = entities.find(e => e.id === id);
+      if (!ent) return;
+      document.getElementById('editEntityId').value = ent.id;
+      document.getElementById('entName').value = ent.name;
+      document.getElementById('entCategory').value = ent.category;
+      document.getElementById('entEmail').value = ent.email || '';
+      document.getElementById('entRoom').value = ent.room || '';
+      document.getElementById('entDuration').value = ent.duration;
+      document.getElementById('entDesc').value = ent.description;
+      document.getElementById('entStart').value = ent.startTime;
+      document.getElementById('entEnd').value = ent.endTime;
+      document.getElementById('entVisible').checked = ent.visible;
+      document.querySelectorAll('#entDaysCheckboxes input').forEach(cb => { cb.checked = ent.days.includes(Number(cb.value)); });
+      document.getElementById('entityFormHeading').textContent = `تعديل بيانات: ${ent.name}`;
+      document.getElementById('saveEntityBtn').textContent = 'تحديث البيانات';
+      document.getElementById('cancelEditEntityBtn').classList.remove('hidden');
+      document.getElementById('entityForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetEntityForm() {
+      document.getElementById('entityForm').reset();
+      document.getElementById('editEntityId').value = '';
+      document.getElementById('entEmail').value = '';
+      document.getElementById('entStart').value = '08:00';
+      document.getElementById('entEnd').value = '13:00';
+      document.getElementById('entDuration').value = 20;
+      document.getElementById('entVisible').checked = true;
+      document.querySelectorAll('#entDaysCheckboxes input').forEach(cb => { cb.checked = ['0', '1', '2', '3', '4'].includes(cb.value); });
+      document.getElementById('entityFormHeading').textContent = 'إضافة مهندس أو جهة جديدة';
+      document.getElementById('saveEntityBtn').textContent = 'حفظ المهندس / الجهة';
+      document.getElementById('cancelEditEntityBtn').classList.add('hidden');
+      ['entName', 'entEmail', 'entDesc', 'entDuration', 'entTime', 'entDays'].forEach(k => { document.getElementById(`err-${k}`).textContent = ''; });
+    }
+
+    async function toggleEntityVisibility(id) {
+      const idx = entities.findIndex(e => e.id === id);
+      if (idx !== -1) {
+        entities[idx].visible = !entities[idx].visible;
+        saveState();
+        await saveEntityToCloud(entities[idx]);
+        renderAdminEntities();
+      }
+    }
+
+    document.getElementById('entityForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      ['entName', 'entEmail', 'entDesc', 'entDuration', 'entTime', 'entDays'].forEach(k => { document.getElementById(`err-${k}`).textContent = ''; });
+
+      const editId = document.getElementById('editEntityId').value;
+      const name = document.getElementById('entName').value.trim();
+      const category = document.getElementById('entCategory').value;
+      const email = document.getElementById('entEmail').value.trim();
+      const room = document.getElementById('entRoom').value.trim();
+      const duration = Number(document.getElementById('entDuration').value);
+      const description = document.getElementById('entDesc').value.trim();
+      const startTime = document.getElementById('entStart').value;
+      const endTime = document.getElementById('entEnd').value;
+      const visible = document.getElementById('entVisible').checked;
+      const days = Array.from(document.querySelectorAll('#entDaysCheckboxes input:checked')).map(cb => Number(cb.value));
+
+      let valid = true;
+      if (!name) { document.getElementById('err-entName').textContent = 'يرجى إدخال اسم المهندس أو الجهة.'; valid = false; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-entEmail').textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
+        valid = false;
+      }
+      if (!description) { document.getElementById('err-entDesc').textContent = 'يرجى إدخال وصف مختصر.'; valid = false; }
+      if (isNaN(duration) || duration < 10 || duration > 60) { document.getElementById('err-entDuration').textContent = 'مدة الموعد يجب أن تكون بين ١٠ و ٦٠ دقيقة.'; valid = false; }
+      if (days.length === 0) { document.getElementById('err-entDays').textContent = 'يجب اختيار يوم دوام واحد على الأقل.'; valid = false; }
+      if (!startTime || !endTime || timeToMinutes(endTime) <= timeToMinutes(startTime)) { document.getElementById('err-entTime').textContent = 'يجب أن يكون وقت نهاية الدوام بعد وقت البداية.'; valid = false; }
+      if (!valid) return;
+
+      let targetEntity;
+      if (editId) {
+        const idx = entities.findIndex(ent => ent.id === editId);
+        if (idx !== -1) {
+          entities[idx] = { ...entities[idx], name, category, email, room, duration, description, startTime, endTime, days, visible };
+          targetEntity = entities[idx];
+        }
+      } else {
+        targetEntity = { id: 'ent-' + Date.now(), name, category, email, room, duration, description, startTime, endTime, days, visible };
+        entities.push(targetEntity);
+      }
+
+      saveState();
+      if (targetEntity) await saveEntityToCloud(targetEntity);
+      populateRoleSelect();
+      resetEntityForm();
+      renderAdminEntities();
+    });
+
+    document.getElementById('roleSelect').addEventListener('change', function () {
+      state.currentRole = this.value;
+      state.pendingAdminConfirm = null;
+      state.pendingCancelId = null;
+      switchView(state.currentRole === 'student' ? 'booking' : 'admin');
+    });
+
+    document.querySelectorAll('#categoryPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('#categoryPills .pill-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        state.selectedCategory = this.dataset.cat;
+        renderStep1Entities();
+      });
+    });
+
+    document.querySelectorAll('#myApptSubtabs .pill-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('#myApptSubtabs .pill-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        state.myApptSubtab = this.dataset.sub;
+        state.pendingCancelId = null;
+        renderMyAppointments();
+      });
+    });
+
+    document.querySelectorAll('#adminSubtabs .pill-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        state.adminSubtab = this.dataset.admintab;
+        setupAdminPermissions();
+        renderAdminDashboard();
+      });
+    });
+
+    ['filterAdminEntity', 'filterAdminStatus', 'filterAdminPeriod'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderAdminBookings);
+    });
+
+    updateSyncBanner();
+    populateRoleSelect();
+    switchView('booking');
+    if (isCloudEnabled) {
+      syncFromCloud();
+      setInterval(syncFromCloud, 15000);
+    }
+  </script>
+</body>
+</html>
